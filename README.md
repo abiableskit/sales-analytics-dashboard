@@ -2,7 +2,7 @@
 
 An interactive business-intelligence dashboard built with **Streamlit**, **pandas** and **Plotly**. It turns order data into KPIs, trends and plain-English insights.
 
-It is the **serving layer** of the [Retail Data Pipeline](../retail-data-pipeline): it reads the dbt-built `marts.sales_orders` table straight from the DuckDB warehouse. It can also run on built-in demo data or **a CSV you upload**, so the live demo works without the pipeline.
+It is the **serving layer** of the [Retail Data Pipeline](https://github.com/abiableskit/retail-data-pipeline): it reads the dbt-built `marts.sales_orders` table straight from the DuckDB warehouse. It can also run on built-in demo data or **a CSV you upload**, so the live demo works without the pipeline.
 
 ```
 source files → ingest → raw → dbt staging → dbt marts → 📊 this dashboard
@@ -31,7 +31,7 @@ streamlit run app.py        # → http://localhost:8501
 Push to GitHub, then go to [share.streamlit.io](https://share.streamlit.io), choose **New app**, and select this repo and `app.py`. Put the live link on your CV.
 
 ## Data
-**From the pipeline:** run `make run` in `../retail-data-pipeline`. The dashboard then finds `data/warehouse.duckdb` on its own; set `WAREHOUSE_PATH` to use another location.
+**From the pipeline:** clone the [Retail Data Pipeline](https://github.com/abiableskit/retail-data-pipeline) into a folder next to this one and run `make run` there. The dashboard then finds `../retail-data-pipeline/data/warehouse.duckdb` on its own; set `WAREHOUSE_PATH` to use another location.
 
 **Demo data:** `dashboard/data.py` generates about 40,000 realistic orders across 2024–2025. The data includes 25% annual growth, a Q4 holiday peak, weekend uplift, discounts and per-product margins, so the dashboard has real patterns to find.
 
