@@ -1,4 +1,7 @@
-"""Interactive sales analytics dashboard. Run with: streamlit run app.py"""
+"""Interactive sales analytics dashboard. Run with: streamlit run app.py
+
+This file only handles the page: filters, layout and charts. All the maths lives in dashboard/metrics.py.
+"""
 import pandas as pd
 import plotly.express as px
 import streamlit as st
@@ -29,6 +32,7 @@ def load_upload(uploaded) -> pd.DataFrame:
     df = pd.read_csv(uploaded, parse_dates=["date"])
     required = {"order_id", "date", "region", "channel", "customer_id", "product",
                 "category", "units", "revenue", "profit"}
+    # I check an uploaded file has every column I need and say exactly what's missing, instead of crashing later.
     missing = required - set(df.columns)
     if missing:
         st.error(f"Uploaded file is missing columns: {', '.join(sorted(missing))}")
@@ -38,6 +42,7 @@ def load_upload(uploaded) -> pd.DataFrame:
 
 # ---------- Sidebar ----------
 st.sidebar.title(":material/tune: Filters")
+# I only offer the warehouse when the pipeline's database is on this machine; online the app uses demo data.
 sources = ([SOURCE_WAREHOUSE] if warehouse.available() else []) + [SOURCE_DEMO, SOURCE_UPLOAD]
 source = st.sidebar.radio("Data source", sources)
 if source == SOURCE_WAREHOUSE:

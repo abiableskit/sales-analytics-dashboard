@@ -24,6 +24,7 @@ def generate(start: str = "2024-01-01", end: str = "2025-12-31", seed: int = 7) 
     days = pd.date_range(start, end, freq="D")
     t = np.arange(len(days))
     # 25% yearly growth, Q4 peak, weekend bump
+    # A bump centred on early December, for the holiday peak.
     seasonal = 1 + 0.35 * np.exp(-((days.day_of_year - 335) ** 2) / (2 * 25**2))
     weekend = np.where(days.day_of_week >= 5, 1.2, 1.0)
     daily_orders = rng.poisson(40 * (1.25 ** (t / 365)) * seasonal * weekend)
