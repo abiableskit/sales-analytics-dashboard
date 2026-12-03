@@ -1,13 +1,13 @@
-# 📊 Sales Analytics Dashboard
+# Sales Analytics Dashboard
 
-**▶ Live demo: [abia-sales-analytics-dashboard.streamlit.app](https://abia-sales-analytics-dashboard.streamlit.app)**
+**Live demo: [abia-sales-analytics-dashboard.streamlit.app](https://abia-sales-analytics-dashboard.streamlit.app)**
 
 An interactive business-intelligence dashboard built with **Streamlit**, **pandas** and **Plotly**. It turns order data into KPIs, trends and plain-English insights.
 
 It is the **serving layer** of the [Retail Data Pipeline](https://github.com/abiableskit/retail-data-pipeline): it reads the dbt-built `marts.sales_orders` table straight from the DuckDB warehouse. It can also run on built-in demo data or **a CSV you upload**, so the live demo works without the pipeline.
 
 ```
-source files → ingest → raw → dbt staging → dbt marts → 📊 this dashboard
+source files → ingest → raw → dbt staging → dbt marts → this dashboard
 ```
 
 ![Python](https://img.shields.io/badge/python-3.11%2B-blue) ![Streamlit](https://img.shields.io/badge/Streamlit-app-FF4B4B) ![pandas](https://img.shields.io/badge/pandas-analysis-150458)

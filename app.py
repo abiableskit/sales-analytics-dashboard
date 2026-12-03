@@ -7,7 +7,7 @@ from dashboard import metrics as m
 from dashboard import warehouse
 from dashboard.data import generate
 
-st.set_page_config(page_title="Sales Analytics", page_icon="📊", layout="wide")
+st.set_page_config(page_title="Sales Analytics", page_icon=":material/bar_chart:", layout="wide")
 
 SOURCE_WAREHOUSE = "Data warehouse (pipeline)"
 SOURCE_DEMO = "Built-in demo data"
@@ -37,7 +37,7 @@ def load_upload(uploaded) -> pd.DataFrame:
 
 
 # ---------- Sidebar ----------
-st.sidebar.title("📊 Filters")
+st.sidebar.title(":material/tune: Filters")
 sources = ([SOURCE_WAREHOUSE] if warehouse.available() else []) + [SOURCE_DEMO, SOURCE_UPLOAD]
 source = st.sidebar.radio("Data source", sources)
 if source == SOURCE_WAREHOUSE:
