@@ -1,5 +1,7 @@
 # 📊 Sales Analytics Dashboard
 
+**▶ Live demo: [abia-sales-analytics-dashboard.streamlit.app](https://abia-sales-analytics-dashboard.streamlit.app)**
+
 An interactive business-intelligence dashboard built with **Streamlit**, **pandas** and **Plotly**. It turns order data into KPIs, trends and plain-English insights.
 
 It is the **serving layer** of the [Retail Data Pipeline](https://github.com/abiableskit/retail-data-pipeline): it reads the dbt-built `marts.sales_orders` table straight from the DuckDB warehouse. It can also run on built-in demo data or **a CSV you upload**, so the live demo works without the pipeline.
@@ -27,8 +29,8 @@ pip install -r requirements-dev.txt
 streamlit run app.py        # → http://localhost:8501
 ```
 
-### Deploy for free
-Push to GitHub, then go to [share.streamlit.io](https://share.streamlit.io), choose **New app**, and select this repo and `app.py`. Put the live link on your CV.
+### Live demo
+**https://abia-sales-analytics-dashboard.streamlit.app**: deployed on Streamlit Community Cloud, where it runs on the built-in demo data. Free hosting: if it has been idle, it takes about 30 seconds to wake up.
 
 ## Data
 **From the pipeline:** clone the [Retail Data Pipeline](https://github.com/abiableskit/retail-data-pipeline) into a folder next to this one and run `make run` there. The dashboard then finds `../retail-data-pipeline/data/warehouse.duckdb` on its own; set `WAREHOUSE_PATH` to use another location.
