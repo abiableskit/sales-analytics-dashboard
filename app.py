@@ -115,7 +115,7 @@ with left:
         px.bar(top, x="revenue", y="product", orientation="h", color="margin",
                color_continuous_scale="Blues", title="Top products by revenue (colour = margin)",
                labels={"revenue": f"Revenue ({m.CURRENCY})", "product": ""})
-        .update_layout(height=380).update_xaxes(tickprefix=m.CURRENCY),
+        .update_layout(height=380).update_xaxes(tickprefix=m.CURRENCY, nticks=4),
         width="stretch",
     )
 with right:
